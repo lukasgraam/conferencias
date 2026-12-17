@@ -4,9 +4,9 @@ Modelo 3D conceptual (three.js), en `dist/index.html`. Para la versión offline:
 
 - Orientación de arco a arco: el escenario va detrás del arco norte y el público hacia el sur. La cancha lleva unas 600 personas y se abren todas las tribunas; la curva norte queda cerrada.
 - El escenario es Layher de 15,42 × 12,85 m (6 × 5 cuerpos) en 3 niveles:
-  - Cuerpo 1 a 1,0 m: altar y sillones.
-  - Cuerpos 2 y 3 a 1,5 m: director, orquesta de cuerdas, vientos y solistas.
-  - Cuerpos 4 y 5 a 2,0 m: coro en gradas, batería, congas, teclados, guitarra y bajo.
+  - Cuerpo 1 a 1,5 m: altar y sillones.
+  - Cuerpos 2 y 3 a 2,0 m: director, orquesta de cuerdas, vientos y solistas.
+  - Cuerpos 4 y 5 a 2,5 m: coro en gradas, batería, congas, teclados, guitarra y bajo.
 - El Layher va en corchete completo, con estructura de 10 m: 3 torres frontales por lado (la Torre 1 es la esquina), 5 torres laterales por lado hacia atrás y 6 torres traseras de contra.
 - Pantallas: una central de 12 × 5 m y dos laterales de 5 × 3 m. Sin banner.
 - Sistema de PA:

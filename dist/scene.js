@@ -62,14 +62,14 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 
 // ───────────────────────── Medidas base (todo en metros, escala real) ─────────────────────────
 // Módulo Layher 2,57 × 2,57 m. Escenario 15,42 × 12,85 m (6 × 5 módulos) a 10 m:
-// piso en 3 niveles hacia atrás: cuerpo 1 a 1,0 m · cuerpos 2 y 3 a 1,5 m · cuerpos 4 y 5 a 2,0 m.
+// piso en 3 niveles hacia atrás: cuerpo 1 a 1,5 m · cuerpos 2 y 3 a 2,0 m · cuerpos 4 y 5 a 2,5 m.
 // Layher en corchete: 3 torres frontales por lado (Torre 1 = esquina del corchete), columnas laterales hacia atrás y fila de 6 torres de contra.
-const LAYHER = 2.57, H = 10, DECK = 1.0;            // altura estructura 10 m · cuerpo 1 (frente) a 1,0 m
+const LAYHER = 2.57, H = 10, DECK = 1.5;            // altura estructura 10 m · cuerpo 1 (frente) a 1,5 m
 const VIS = 1; // escala real (en un estadio importan las distancias)
 const SW = 6 * LAYHER, SD = 5 * LAYHER;             // piso 15,42 × 12,85 (6 × 5 cuerpos)
 const XS = SW / 2, X1 = XS + LAYHER, X2 = X1 + LAYHER, X3 = X2 + LAYHER;
 const ZF = SD / 2, ZB = -SD / 2, BACK_D = LAYHER;   // frente, fondo y profundidad de las torres traseras
-const D2 = 1.5, D3 = 2.0, Z12 = ZF - LAYHER, Z23 = ZF - 3 * LAYHER; // cuerpos 2-3 a 1,5 m · cuerpos 4-5 a 2,0 m
+const D2 = 2.0, D3 = 2.5, Z12 = ZF - LAYHER, Z23 = ZF - 3 * LAYHER; // cuerpos 2-3 a 1,5 m · cuerpos 4-5 a 2,0 m
 const SN_H = D3 - DECK, SN_Z = Z23;                 // nivel trasero (cuerpos 4 y 5) = 'sobrenivel' para batería, teclados y luces de piso
 // truss 30×30 en cascada bajo las ménsulas del Layher de 10 m: frontal arriba, cenital al medio, contra (pantalla central) abajo
 const TRY = { frontal: 9.15, cenital: 8.75, contra: 8.05 };
@@ -191,7 +191,7 @@ function fieldTexture() {
 
 // ───────────────────────── Escenario Layher 6 × 5 cuerpos en 3 niveles ─────────────────────────
 [[DECK, Z12, ZF, 'Cuerpo 1', 'frente'], [D2, Z23, Z12, 'Cuerpos 2 y 3', 'medio'], [D3, ZB, Z23, 'Cuerpos 4 y 5', 'fondo']].forEach(([h, z0, z1, n, w]) => {
-  info(box(groups.deck, 'Escenario · ' + n, [0, h / 2, (z0 + z1) / 2], [SW, h, z1 - z0], M.deck), `Escenario Layher · ${n} (${w})`, `${fmt(SW)} × ${fmt(z1 - z0)} m · piso a ${fmt(h)} m · escenario total 15,42 × 12,85 m (6 × 5 cuerpos de 2,57 m) en 3 niveles: 1,0 / 1,5 / 2,0 m · detrás del arco norte`);
+  info(box(groups.deck, 'Escenario · ' + n, [0, h / 2, (z0 + z1) / 2], [SW, h, z1 - z0], M.deck), `Escenario Layher · ${n} (${w})`, `${fmt(SW)} × ${fmt(z1 - z0)} m · piso a ${fmt(h)} m · escenario total 15,42 × 12,85 m (6 × 5 cuerpos de 2,57 m) en 3 niveles: 1,5 / 2,0 / 2,5 m · detrás del arco norte`);
   box(groups.deck, 'Faldón ' + n, [0, h / 2, z1 + .015], [SW, h, .02], M.skirt); });
 { const g = new THREE.Group(); for (let x = -13; x <= 13.01; x += 1.3) box(g, 'Valla pit', [x, .55, ZF + 2.5], [.05, 1.1, .07], M.steel); rod(g, [-13.3, .95, ZF + 2.5], [13.3, .95, ZF + 2.5], .045); groups.deck.add(bake(g)); info(g, 'Valla de contención', 'Pit frente al escenario · 26,6 m'); }
 
@@ -693,40 +693,40 @@ function amp(x, z, y = DECK) { const o = box(bandG, 'Amplificador', [x, y + .38,
 function wedge(x, z) { const o = box(bandG, 'Monitor de piso', [x, DECK + .17, z], [.6, .34, .45], M.black); o.rotation.x = -.45; info(o, 'Monitor de piso', 'Retorno para la banda'); }
 function micStand(x, z, h = 1.55) { const g = new THREE.Group(); g.position.set(x, DECK, z); bandG.add(g); for (let i = 0; i < 3; i++) { const a = i * 2.09; rod(g, [0, .05, 0], [Math.cos(a) * .25, 0, Math.sin(a) * .25], .01, M.black, 4); } rod(g, [0, 0, 0], [0, h, 0], .012, M.black, 5); rod(g, [0, h, 0], [0, h + .06, .22], .01, M.black, 4); box(g, 'Micrófono', [0, h + .08, .26], [.04, .04, .14], M.steel); }
 // ───────────────────────── Distribución del escenario (coro 80 aniversario) ─────────────────────────
-// Cuerpo 1 (1,0 m): altar/púlpito al centro y sillones a los lados · Cuerpos 2-3 (1,5 m): director, orquesta de cuerdas, vientos y solistas
+// Cuerpo 1 (1,5 m): altar/púlpito al centro y sillones a los lados · Cuerpos 2-3 (1,5 m): director, orquesta de cuerdas, vientos y solistas
 // Cuerpos 4-5 (2,0 m): coro en gradas a los lados, batería, congas, teclados, guitarra y bajo al centro
 const woodMat = material('#a0703a', .1, .55), redSeat = material('#9e1b22', .1, .55), goldMat = material('#c9a04a', .85, .3);
 function armchair(x, z, y = DECK) { const g = new THREE.Group(); g.position.set(x, y, z); bandG.add(g);
   box(g, 'Asiento', [0, .45, 0], [.62, .14, .58], redSeat); box(g, 'Respaldo', [0, .95, -.26], [.62, .9, .12], redSeat); for (const sx of [-1, 1]) box(g, 'Brazo', [sx * .33, .62, 0], [.08, .34, .56], goldMat);
-  for (const sx of [-.26, .26]) for (const sz of [-.24, .24]) box(g, 'Pata', [sx, .19, sz], [.05, .38, .05], goldMat); info(g, 'Sillón', 'Cuerpo 1 (1,0 m) · autoridades / pastores'); }
+  for (const sx of [-.26, .26]) for (const sz of [-.24, .24]) box(g, 'Pata', [sx, .19, sz], [.05, .38, .05], goldMat); info(g, 'Sillón', 'Cuerpo 1 (1,5 m) · autoridades / pastores'); }
 { const g = new THREE.Group(); g.position.set(0, DECK, ZF - 1.4); bandG.add(g); box(g, 'Púlpito', [0, .58, 0], [.7, 1.16, .5], woodMat); box(g, 'Atril', [0, 1.2, .05], [.78, .08, .62], woodMat); box(g, 'Base', [0, .04, 0], [.9, .08, .7], woodMat);
-  rod(g, [0, 1.24, .2], [0, 1.45, .32], .008, M.black, 4); info(g, 'Altar / púlpito', 'Cuerpo 1 · 1,0 m · al centro del escenario'); }
+  rod(g, [0, 1.24, .2], [0, 1.45, .32], .008, M.black, 4); info(g, 'Altar / púlpito', 'Cuerpo 1 · 1,5 m · al centro del escenario'); }
 for (const sd of [-1, 1]) for (let i = 0; i < 8; i++) armchair(sd * (2.0 + i * .7), ZF - 1.6);
 // Cuerpos 2-3 (1,5 m)
-{ const m = musician(0, Z12 - .9, Math.PI, { y: D2, kind: 'voice' }); arm(m.armL, [-.12, .2, .15], [-.25, .45, .2]); arm(m.armR, [.12, .2, .15], [.25, .45, .2]); info(m.g, 'Director', 'Cuerpos 2-3 · 1,5 m · dirige al coro y la orquesta'); }
+{ const m = musician(0, Z12 - .9, Math.PI, { y: D2, kind: 'voice' }); arm(m.armL, [-.12, .2, .15], [-.25, .45, .2]); arm(m.armR, [.12, .2, .15], [.25, .45, .2]); info(m.g, 'Director', 'Cuerpos 2-3 · 2,0 m · dirige al coro y la orquesta'); }
 function seatedGuitar(x, z) { const m = musician(x, z, 0, { y: D2, seated: true, kind: 'keys' }); const gt = new THREE.Group(); gt.position.set(.02, .2, .22); gt.rotation.z = 1.2; m.body.add(gt); box(gt, 'Guitarra acústica', [0, -.06, 0], [.34, .44, .09], woodMat); rod(gt, [0, .16, 0], [0, .7, 0], .022, material('#3a2a1c', .1, .7), 6);
-  arm(m.armL, [-.08, -.2, .2], [-.22, -.12, .45]); arm(m.armR, [.04, -.25, .12], [-.02, -.36, .26]); info(m.g, 'Orquesta de cuerdas', 'Guitarras y mandolinas · cuerpos 2-3 (1,5 m)'); }
+  arm(m.armL, [-.08, -.2, .2], [-.22, -.12, .45]); arm(m.armR, [.04, -.25, .12], [-.02, -.36, .26]); info(m.g, 'Orquesta de cuerdas', 'Guitarras y mandolinas · cuerpos 2-3 (2,0 m)'); }
 for (const sd of [-1, 1]) for (const [zz, n] of [[Z12 - .8, 5], [Z12 - 1.8, 5]]) for (let i = 0; i < n; i++) seatedGuitar(sd * (3.0 + i * .95), zz);
 function brass(x, z, k) { const m = musician(x, z, 0, { y: D2, kind: 'voice' }); arm(m.armL, [-.1, .05, .22], [-.04, .18, .36]); arm(m.armR, [.1, .05, .22], [.04, .18, .36]);
-  const h = new THREE.Group(); h.position.set(0, .82, .38); m.body.add(h); const bell = new THREE.Mesh(new THREE.CylinderGeometry(k === 'trombón' ? .1 : .07, .02, k === 'trombón' ? .7 : .45, 12), goldMat); bell.rotation.x = Math.PI / 2; bell.position.z = .2; h.add(bell); info(m.g, k, 'Vientos · cuerpos 2-3 (1,5 m)'); }
+  const h = new THREE.Group(); h.position.set(0, .82, .38); m.body.add(h); const bell = new THREE.Mesh(new THREE.CylinderGeometry(k === 'trombón' ? .1 : .07, .02, k === 'trombón' ? .7 : .45, 12), goldMat); bell.rotation.x = Math.PI / 2; bell.position.z = .2; h.add(bell); info(m.g, k, 'Vientos · cuerpos 2-3 (2,0 m)'); }
 [-3.4, -2.4, -1.4, -.45, .45, 1.4, 2.4, 3.4].forEach((x, i) => brass(x, Z23 + 1.55, ['saxo', 'saxo', 'trompeta', 'trombón', 'trombón', 'trompeta', 'saxo', 'saxo'][i]));
-for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) { const x = sd * (3.4 + i * 1.15), m = musician(x, Z23 + .55, 0, { y: D2, kind: 'voice' }); arm(m.armL, [-.12, -.05, .2], [-.05, .12, .3]); arm(m.armR, [.1, .3, .05], [.16, .62, .08]); info(m.g, sd < 0 ? 'Solista (voz)' : 'Solista (voz)', 'Cuerpos 2-3 · 1,5 m · con acordeón y micrófono'); }
+for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) { const x = sd * (3.4 + i * 1.15), m = musician(x, Z23 + .55, 0, { y: D2, kind: 'voice' }); arm(m.armL, [-.12, -.05, .2], [-.05, .12, .3]); arm(m.armR, [.1, .3, .05], [.16, .62, .08]); info(m.g, sd < 0 ? 'Solista (voz)' : 'Solista (voz)', 'Cuerpos 2-3 · 2,0 m · con acordeón y micrófono'); }
 // Cuerpos 4-5 (2,0 m): coro en gradas (3 escalones de 0,3 m) a ambos lados
 for (const sd of [-1, 1]) { const x0 = sd * 5.0;
   for (let r = 0; r < 3; r++) box(bandG, 'Grada coro', [x0, D3 + (r + 1) * .3 / 2, Z23 - 1.0 - r * 1.0 - .5], [5.4, (r + 1) * .3, 1.0], M.deck);
-  for (let r = 0; r < 4; r++) for (let i = 0; i < 8; i++) { const ry = D3 + Math.min(r, 3) * .3, m = musician(x0 - 2.3 + i * .62 + (r % 2) * .25, Z23 - .5 - r * 1.0, 0, { y: ry, kind: 'keys' }); m.g.scale.setScalar(.92); if (r === 0 && i === 4) info(m.g, 'Coro', `Coro ${sd < 0 ? 'izquierdo' : 'derecho'} · 4 filas × 8 · gradas de 0,3 m sobre los cuerpos 4-5 (2,0 m)`); } }
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 8; i++) { const ry = D3 + Math.min(r, 3) * .3, m = musician(x0 - 2.3 + i * .62 + (r % 2) * .25, Z23 - .5 - r * 1.0, 0, { y: ry, kind: 'keys' }); m.g.scale.setScalar(.92); if (r === 0 && i === 4) info(m.g, 'Coro', `Coro ${sd < 0 ? 'izquierdo' : 'derecho'} · 4 filas × 8 · gradas de 0,3 m sobre los cuerpos 4-5 (2,5 m)`); } }
 // Centro de los cuerpos 4-5: batería, congas, teclados, guitarra eléctrica y bajo
 const DR_Z = ZB + 1.6;
 { const g = new THREE.Group(); g.position.set(-.9, D3, DR_Z + .45); bandG.add(g);
   const drum = (r, h, p, rx = 0) => { const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24), drumShell); d.position.set(...p); d.rotation.x = rx; g.add(d); const hd = new THREE.Mesh(new THREE.CircleGeometry(r * .96, 24), headMat); if (rx) { hd.position.set(p[0], p[1], p[2] + h / 2 + .002); } else { hd.rotation.x = -Math.PI / 2; hd.position.set(p[0], p[1] + h / 2 + .002, p[2]); } g.add(hd); };
   drum(.28, .4, [0, .3, .35], Math.PI / 2); drum(.18, .15, [-.35, .62, .25]); drum(.13, .18, [-.12, .82, .28]); drum(.14, .18, [.16, .82, .28]); drum(.2, .35, [.45, .45, .1]);
   const cym = (x, y, z, r = .22) => { rod(g, [x, 0, z], [x, y, z], .012, M.steel, 5); const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r * .96, .01, 24), cymMat); c.position.set(x, y, z); c.rotation.x = .25; g.add(c); };
-  cym(-.62, .92, .2, .17); cym(-.55, 1.35, .4); cym(.6, 1.4, .35, .25); info(g, 'Batería', 'Cuerpos 4-5 · 2,0 m'); }
+  cym(-.62, .92, .2, .17); cym(-.55, 1.35, .4); cym(.6, 1.4, .35, .25); info(g, 'Batería', 'Cuerpos 4-5 · 2,5 m'); }
 const drummer = musician(-.9, DR_Z - .1, 0, { y: D3, seated: true, kind: 'drums' });
 arm(drummer.armL, [-.06, -.22, .2], [-.12, -.12, .42]); arm(drummer.armR, [.06, -.22, .2], [.14, -.12, .42]);
-{ const g = new THREE.Group(); g.position.set(1.2, D3, DR_Z + .3); bandG.add(g); for (const [x, h] of [[-.2, .8], [.2, .75]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.15, .12, h, 16), woodMat); c.position.set(x, h / 2, 0); g.add(c); } info(g, 'Congas', 'Cuerpos 4-5 · 2,0 m'); }
-for (const x of [-1.6, 1.6]) { keyboard(x, Z23 - .7, D3); const m = musician(x, Z23 - 1.3, 0, { kind: 'keys', y: D3 }); arm(m.armL, [-.05, -.2, .25], [-.2, -.05, .5]); arm(m.armR, [.05, -.2, .25], [.2, -.05, .5]); info(m.g, 'Tecladista', 'Cuerpos 4-5 · 2,0 m'); }
-for (const [x, bass] of [[-2.4, false], [-1.5, true], [2.6, false]]) { const m = musician(x, Z23 - 2.2, 0, { kind: 'guitar', y: D3 }); guitar(m, bass); info(m.g, bass ? 'Bajista' : 'Guitarrista', 'Cuerpos 4-5 · 2,0 m'); }
+{ const g = new THREE.Group(); g.position.set(1.2, D3, DR_Z + .3); bandG.add(g); for (const [x, h] of [[-.2, .8], [.2, .75]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.15, .12, h, 16), woodMat); c.position.set(x, h / 2, 0); g.add(c); } info(g, 'Congas', 'Cuerpos 4-5 · 2,5 m'); }
+for (const x of [-1.6, 1.6]) { keyboard(x, Z23 - .7, D3); const m = musician(x, Z23 - 1.3, 0, { kind: 'keys', y: D3 }); arm(m.armL, [-.05, -.2, .25], [-.2, -.05, .5]); arm(m.armR, [.05, -.2, .25], [.2, -.05, .5]); info(m.g, 'Tecladista', 'Cuerpos 4-5 · 2,5 m'); }
+for (const [x, bass] of [[-2.4, false], [-1.5, true], [2.6, false]]) { const m = musician(x, Z23 - 2.2, 0, { kind: 'guitar', y: D3 }); guitar(m, bass); info(m.g, bass ? 'Bajista' : 'Guitarrista', 'Cuerpos 4-5 · 2,5 m'); }
 for (const x of [-4.5, -1.5, 1.5, 4.5]) wedge(x, ZF - .45);
 const dynLights = []; const addLight = (l, parent = scene) => { l.userData.base = l.intensity; dynLights.push(l); parent.add(l); if (l.target) parent.add(l.target); return l; };
 { const sp = new THREE.SpotLight('#ffcf9a', 45, 16, .6, .6, 1.3); sp.position.set(0, 8.5, 5); sp.position.multiplyScalar(VIS); sp.target.position.set(0, (DECK + .8) * VIS, .5); addLight(sp); }
