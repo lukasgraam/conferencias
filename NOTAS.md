@@ -10,8 +10,8 @@ Modelo 3D conceptual (three.js), en `dist/index.html`. Para la versión offline:
 - El Layher va en corchete completo, con estructura de 10 m: 3 torres frontales por lado (la Torre 1 es la esquina), 5 torres laterales por lado hacia atrás y 6 torres traseras de contra.
 - Pantallas: una central de 12 × 5 m y dos laterales de 5 × 3 m (centradas en la cara de las Torres 2 y 3). Sin banner. Sin máquinas de efectos.
 - Sistema de PA:
-  - Principal: 7 + 7 IDEA EVO20-M.
-  - Outfill: 6 + 6 EVO20-M hacia Andes y Marquesina.
+  - Principal: 8 + 8 IDEA EVO20-M.
+  - Outfill: 5 + 5 EVO20-M hacia Andes y Marquesina.
   - Delay: 2 torres con 5 dB Technologies T8 cada una, a unos 70 m, torre de 7 m (x ±26 m, abiertas 25° hacia el sur de las laterales y la curva sur, delay ≈ 215 ms).
   - Subs: 14.
 - Iluminación:

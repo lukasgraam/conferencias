@@ -546,7 +546,7 @@ if (0) for (const sd of [-1, 1]) [-1.95, -.65, .65, 1.95].forEach(dx => fixture(
 
 const grilleMat = material('#ffffff', .3, .7); // rejilla perforada del line array
 grilleMat.map = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 84; const q = c.getContext('2d'); q.fillStyle = '#0b0c0e'; q.fillRect(0, 0, 256, 84); q.fillStyle = '#2a2d33'; for (let y = 3; y < 84; y += 4) for (let x = (y % 8 ? 2 : 4); x < 256; x += 4) q.fillRect(x, y, 2, 2); q.strokeStyle = '#18191c'; q.lineWidth = 4; q.strokeRect(2, 2, 252, 80); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-// ───────────────────────── Audio: PA 7 + 7 · outfill 6 + 6 · 2 torres de delay con 5 T8 · 14 subs en línea con arco virtual ─────────────────────────
+// ───────────────────────── Audio: PA 8 + 8 · outfill 5 + 5 · 2 torres de delay con 5 T8 · 14 subs en línea con arco virtual ─────────────────────────
 // IDEA EVO20-M: 2 × 10" + motor · 626 × 278 × 570 mm · gabinete trapezoidal 10° · rejilla hexagonal · herraje de 4 puntos
 const EVO = { W: .626, H: .278, D: .57, Hb: .278 - 2 * .57 * Math.tan(THREE.MathUtils.degToRad(5)) };
 const hexTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 228; const q = c.getContext('2d'); q.fillStyle = '#16181b'; q.fillRect(0, 0, 512, 228); q.fillStyle = '#050506';
@@ -574,13 +574,13 @@ function lineArray(name, cx, topY, zc, n, rotY, detail, splay = .05, flat = 3) {
 }
 for (const s of [-1, 1]) {
   const sd = s < 0 ? 'izquierdo' : 'derecho', trib = s < 0 ? 'Marquesina (poniente)' : 'Andes (oriente)';
-  // PA principal: 7 cajas colgadas del truss frontal, por fuera del pilar interior de la Torre 1
+  // PA principal: 8 cajas colgadas del truss frontal, por fuera del pilar interior de la Torre 1
   const cx = s * (XS + PA_DX), zc = T_FRONT + .3, top = TRY.frontal - .65;
-  lineArray(`Line array ${sd}`, cx, top, zc, 7, -s * .03, `7 cajas IDEA EVO20-M (2 × 10" + motor, 626 × 278 × 570 mm) · PA principal · colgado del truss frontal junto a la Torre 1 · cubre la cancha y la mitad central de la tribuna ${trib}`, THREE.MathUtils.degToRad(2.5), 3);
+  lineArray(`Line array ${sd}`, cx, top, zc, 8, -s * .03, `8 cajas IDEA EVO20-M (2 × 10" + motor, 626 × 278 × 570 mm) · PA principal · colgado del truss frontal junto a la Torre 1 · cubre la cancha, la mitad central de la tribuna ${trib} y la curva sur (caja superior apuntada a la curva)`, THREE.MathUtils.degToRad(2.5), 3);
   for (const dx of [-.25, .25]) rod(groups.audio, [cx + dx, TRY.frontal - .15, T_FRONT], [cx + dx * .3, top + .55, zc - .2], .012, chainMat, 6);
-  // Outfill: 6 cajas por fuera de la pantalla lateral, abiertas ≈ 45° hacia la tribuna lateral
+  // Outfill: 5 cajas por fuera de la pantalla lateral, abiertas ≈ 45° hacia la tribuna lateral
   const ox = s * OUT_X0, oz = T_FRONT + .3, otop = TY - .6;
-  lineArray(`Outfill ${sd}`, ox, otop, oz, 6, s * .8, `6 cajas IDEA EVO20-M · outfill abierto ≈ 45° hacia la tribuna ${trib} · cubre el córner norte y el primer tercio de la tribuna`, THREE.MathUtils.degToRad(3), 2);
+  lineArray(`Outfill ${sd}`, ox, otop, oz, 5, s * .8, `5 cajas IDEA EVO20-M · outfill abierto ≈ 45° hacia la tribuna ${trib} · cubre el córner norte y el primer tercio de la tribuna`, THREE.MathUtils.degToRad(3), 2);
   rod(groups.audio, [ox, SIDE_TY - .15, SIDE_TZ], [ox, otop + .5, oz], .012, chainMat, 6);
 }
 // Torres de delay: Layher 1 × 1 módulo de 9 m sobre la cancha, a ≈ 88 m del escenario y x ±20 m (fuera de la línea de los postes del arco sur)
