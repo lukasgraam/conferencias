@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Conferencias · Estadio La Granja Curicó</title>
+  <meta name="description" content="Conferencias · Estadio Bicentenario La Granja, Curicó · Sonido Mallao · Modelado y desarrollado por Lucas Llantén">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sonido Mallao">
+  <meta property="og:title" content="Conferencias · Estadio La Granja Curicó">
+  <meta property="og:description" content="Conferencias · Estadio Bicentenario La Granja, Curicó · Sonido Mallao · Modelado y desarrollado por Lucas Llantén">
+  <meta property="og:url" content="https://conferencias.vercel.app/">
+  <meta property="og:image" content="https://conferencias.vercel.app/og.jpg">
+  <meta property="og:image:secure_url" content="https://conferencias.vercel.app/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sonido Mallao · Conferencias · Estadio La Granja Curicó">
+  <meta property="og:locale" content="es_CL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Conferencias · Estadio La Granja Curicó">
+  <meta name="twitter:description" content="Conferencias · Estadio Bicentenario La Granja, Curicó · Sonido Mallao · Modelado y desarrollado por Lucas Llantén">
+  <meta name="twitter:image" content="https://conferencias.vercel.app/og.jpg">
+  <link rel="icon" type="image/png" href="./assets/pack/logo-mallao.png"><link rel="apple-touch-icon" href="./assets/pack/logo-mallao.png">
+  <style>
+    :root{color-scheme:dark;--ink:#eef8ff;--muted:#9fb4c8;--panel:rgba(5,16,35,.88);--line:rgba(105,211,255,.28);--cyan:#56dcff;--orange:#ff9b43}
+    *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#030915;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block}
+    .mast{position:fixed;left:24px;top:22px;z-index:4;pointer-events:none}.eyebrow{font-size:.72rem;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}.mast h1{font-size:clamp(1.35rem,2.4vw,2.2rem);margin:.35rem 0 .2rem;line-height:1}.mast p{margin:0;color:var(--muted);font-size:.86rem}
+    .rightcol{position:fixed;right:24px;top:22px;bottom:150px;z-index:5;width:250px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:thin;pointer-events:none}.rightcol>*{pointer-events:auto;flex:0 0 auto}.specs{position:relative;padding:15px 16px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.specs strong{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}.specs dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin:0;font-size:.78rem;color:var(--muted)}.specs dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}.specs .total{color:var(--orange)}
+    .controls{position:fixed;z-index:5;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(94vw,1240px)}button{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.78rem;padding:10px 13px;border-radius:9px;cursor:pointer;backdrop-filter:blur(14px);transition:.18s ease}button:hover,button:focus-visible{border-color:var(--cyan);background:rgba(20,50,74,.94);outline:none}button.active{background:#0b6d8f;border-color:#6ee7ff}.hint{position:fixed;left:24px;top:108px;max-width:420px;color:var(--muted);font-size:.72rem;z-index:4;pointer-events:none}.status{position:fixed;right:24px;bottom:124px;font-size:.72rem;color:#a9bed0;z-index:4;pointer-events:none}#info{position:fixed;left:24px;bottom:104px;z-index:6;width:min(320px,calc(100vw - 32px));padding:14px 16px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}#info h3{margin:0 24px 6px 0;font-size:.95rem;color:var(--cyan)}#info p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.45}#info button{position:absolute;right:8px;top:6px;padding:2px 8px;font-size:1rem;border:0;background:none}.hint b{color:var(--ink);font-weight:600}.fxpanel{position:fixed;left:24px;top:150px;z-index:5;width:210px;padding:14px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.fxpanel strong{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}.fxpanel small{color:var(--muted);font-size:.68rem;line-height:1.4}.fxrow{display:flex;gap:6px}.fxrow button{flex:1;padding:8px 6px}.fxbtn{text-align:left;font-size:.86rem;padding:12px 13px;user-select:none;touch-action:none}.fxbtn.spark{border-color:rgba(255,190,110,.5)}.fxbtn.co2{border-color:rgba(200,230,255,.5)}.fxbtn.both{border-color:rgba(120,220,255,.6)}.fxbtn.firing{background:#ff9b43;color:#1a0c00;border-color:#ffd29a;box-shadow:0 0 22px rgba(255,155,67,.7)}.fxbtn.co2.firing{background:#dff1ff;color:#06203a;border-color:#fff;box-shadow:0 0 22px rgba(200,235,255,.8)}.fxbtn.both.firing{background:linear-gradient(90deg,#ff9b43,#dff1ff);color:#06203a}.scrpanel{position:relative;padding:14px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:12px;display:flex;flex-direction:column;gap:6px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.scrpanel strong,.fxpanel strong,.specs strong{cursor:pointer;user-select:none}.scrpanel strong{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}.scrpanel label{font-size:.68rem;color:var(--muted);margin-top:4px}.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button{padding:6px 8px;font-size:.72rem}.seg button.active{background:#0b6d8f;border-color:#6ee7ff}.sw button:not([data-v=auto]){width:26px;height:26px;padding:0;background:var(--c);border-radius:50%}.sw button.active:not([data-v=auto]){outline:2px solid #fff;outline-offset:2px;background:var(--c)}.collapsed>*:not(strong){display:none!important}.credit{position:fixed;left:0;right:0;bottom:0;z-index:8;text-align:center;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));font-size:.72rem;letter-spacing:.04em;color:var(--muted);background:linear-gradient(to top,rgba(3,9,21,.9),rgba(3,9,21,0));pointer-events:none}.credit strong{color:var(--ink);font-weight:600}.rightcol{bottom:170px!important}.formaseg{display:inline-flex;flex:0 0 auto;padding:3px;gap:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel);pointer-events:auto;backdrop-filter:blur(14px)}.formaseg button{border:0;background:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.formaseg button.active{background:#ff9b43;color:#1a0c00}.formaseg button.active{background:#0b6d8f;color:#fff}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#41e29c;box-shadow:0 0 12px #41e29c;margin-right:7px}
+    .mtabs{display:none}
+    .brand{position:fixed;right:24px;top:22px;z-index:6;width:78px;height:78px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none}.rightcol{top:112px!important}
+    @media(max-width:720px),(max-height:520px){
+      .rightcol{display:contents}.specs,.scrpanel{position:fixed}
+      .brand{right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:52px;height:52px;border-radius:9px}
+      .mast{right:76px;left:16px;top:calc(12px + env(safe-area-inset-top,0px))}.mast h1{font-size:1.3rem;margin:.2rem 0 0}.eyebrow{font-size:.6rem}.mast p,.hint,.status{display:none}
+      .controls{left:0;right:0;transform:none;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:6px;padding:4px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .controls::-webkit-scrollbar{display:none}.controls button{flex:0 0 auto;padding:9px 11px;font-size:.74rem}
+      .mtabs{display:flex;position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:7;gap:6px;padding:8px 16px;background:var(--panel);border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+      .mtabs button{flex:1;padding:10px 4px;font-size:.78rem}.credit{background:rgba(3,9,21,.96);padding-top:4px;font-size:.68rem}
+      .fxpanel,.scrpanel,.specs{display:none!important;left:16px!important;right:16px!important;top:auto!important;bottom:calc(136px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-height:48vh;overflow-y:auto;z-index:6}
+      .fxpanel.open,.scrpanel.open{display:flex!important}.specs.open{display:block!important}
+      .open.collapsed>*:not(strong){display:revert!important}
+      .fxpanel.open{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.fxpanel strong,.fxpanel small,.fxpanel .fxrow{grid-column:1/-1}.fxpanel small{display:none}.fxbtn{padding:11px 10px;font-size:.8rem}
+      #info{left:16px;right:16px;width:auto;bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+    }
+    @media(max-height:520px) and (orientation:landscape){
+      .eyebrow{display:none}.mast h1{font-size:1.05rem}
+      .brand{right:16px;width:44px;height:44px}
+      .mtabs{left:auto;right:16px;width:360px;border:1px solid var(--line);border-radius:12px;bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+      .controls{right:392px;bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+      .fxpanel.open{align-content:start}.fxpanel,.scrpanel,.specs{left:auto!important;right:16px!important;width:360px!important;top:calc(10px + env(safe-area-inset-top,0px))!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;max-height:none}
+      #info{left:16px;right:auto;width:300px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+      .credit{background:linear-gradient(to top,rgba(3,9,21,.9),rgba(3,9,21,0));text-align:left}
+    }
+  </style>
+  <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+  <img id="brandLogo" class="brand" alt="Sonido Mallao">
+  <header class="mast"><div class="eyebrow">Modelo técnico conceptual · Estadio La Granja · Curicó</div><h1>Conferencias · Estadio La Granja</h1><p id="viewLabel">Vista frontal</p></header>
+  <div class="hint">Arrastra para girar · Rueda para acercar · Botón derecho para desplazar · <b>Clic en un equipo para ver su ficha</b></div>
+  <div class="status"><span class="dot"></span><span id="modeLabel">Contenido</span></div>
+  <aside class="fxpanel" aria-label="Efectos">
+    <strong data-collapse>Efectos ▾</strong>
+    <button data-fx="spark" class="fxbtn spark">✦ Chispas frías</button><button data-fx="co2" class="fxbtn">☁ Jet CO₂</button>
+    <button id="pose" class="fxbtn">📷 Pose fija (tijera)</button>
+    <small>Clic = ráfaga 3 s · Mantener = continuo<br>Tecla 1 (chispas) · Tecla 2 (CO₂)</small>
+  </aside>
+  <div class="rightcol">
+  <aside class="specs collapsed"><strong data-collapse>Dimensiones e inventario ▾</strong><dl><dt>Escenario Layher</dt><dd>15,42 × 12,85 m (6 × 5)</dd><dt>Niveles</dt><dd>1,0 · 1,5 · 1,5 · 2,0 · 2,0 m</dd><dt>Altura Layher</dt><dd>10 m</dd><dt>Módulo</dt><dd>2,57 × 2,57 m</dd><dt>Layher</dt><dd>Corchete completo</dd><dt>Torres frontales</dt><dd>3 por lado (Torre 1 = esquina)</dd><dt>Laterales Layher</dt><dd>5 torres por lado hacia atrás</dd><dt>Torres traseras</dt><dd>6 (contra)</dd><dt>Pantalla central</dt><dd>12 × 5 m · 3072 × 1280</dd><dt>Laterales</dt><dd>2 × (5 × 3 m) · 1280 × 768</dd><dt>Banner</dt><dd>No lleva</dd><dt>Total LED</dt><dd>90 m²</dd><dt>PA principal</dt><dd>7 + 7 IDEA EVO20-M</dd><dt>Outfill</dt><dd>6 + 6 IDEA EVO20-M</dd><dt>Torres de delay</dt><dd>2 · 5 dB T8 c/u · ≈ 88 m</dd><dt>Subs</dt><dd>14 · línea con arco virtual</dd><dt>Beam de piso</dt><dd><span id="nBeam"></span> (fondo)</dd><dt>Barras LED contra</dt><dd><span id="nStrobe"></span></dd><dt>Cenital</dt><dd>10 COB + 6 blinders al fondo</dd><dt>Frontal</dt><dd>8 COB</dd><span id="nWash" hidden></span><dt>FOH</dt><dd>A 25 m · Layher 5,14 × 5,14</dd><dt>Escenario</dt><dd>Altar + 16 sillones · orquesta y vientos · coro 64</dd><dt>Público cancha</dt><dd>≈ 600 personas</dd><dt>Tribunas</dt><dd>Todas · curva norte cerrada</dd></dl></aside>
+  <aside class="scrpanel" aria-label="Show de pantallas">
+    <strong data-collapse>Show de pantallas ▾</strong>
+    <label>Borde</label>
+    <div class="seg" data-group="border"><button data-v="none">Sin</button><button data-v="border">Borde</button><button data-v="chase">Borde + chaser</button><button data-v="runner">Chaser</button><button data-v="pulse">Pulso</button></div>
+    <label>Pantallas</label>
+    <div class="seg" data-group="content"><button data-v="fijo">Fijo</button><button data-v="seq">Secuencia</button><button data-v="wave">Onda</button><button data-v="strobe">Strobe</button></div>
+    <label>Barras pixel</label>
+    <div class="seg" data-group="bars"><button data-v="auto">Auto</button><button data-v="abanico">Abanico</button><button data-v="pulso">Pulso</button><button data-v="pixel">Dimmer pixel</button><button data-v="onda">Onda</button><button data-v="arcoiris">Arcoíris</button><button data-v="vumetro">Vúmetro</button></div>
+    <label>Color</label>
+    <div class="seg sw" data-group="color"><button data-v="auto">Auto</button><button data-v="#9b2fae" style="--c:#9b2fae" aria-label="Morado"></button><button data-v="#2fb34a" style="--c:#2fb34a" aria-label="Verde Mallao"></button><button data-v="#25d0ff" style="--c:#25d0ff" aria-label="Cian"></button><button data-v="#8a5cff" style="--c:#8a5cff" aria-label="Violeta"></button><button data-v="#ffb04a" style="--c:#ffb04a" aria-label="Ámbar"></button><button data-v="#ff3fd0" style="--c:#ff3fd0" aria-label="Magenta"></button><button data-v="#ffffff" style="--c:#ffffff" aria-label="Blanco"></button></div>
+  </aside>
+  </div>
+  <div id="info" hidden><button aria-label="Cerrar">×</button><h3></h3><p></p></div>
+  <div class="mtabs" role="tablist"><button data-sheet="fxpanel">Efectos</button><button data-sheet="scrpanel">Pantallas</button><button data-sheet="specs">Inventario</button></div>
+  <footer class="credit">Modelado y Desarrollado por <strong>Lucas Llantén</strong></footer>
+  <nav class="controls" aria-label="Controles del modelo">
+    <button data-view="frontal" class="active">Frontal</button><button data-view="aerea">Aérea</button><button data-view="lateral">Lateral</button><button data-view="altar">Escenario</button><button data-view="planta">Planta</button><button data-view="publico">Vista público</button><button data-view="tribuna">Tribuna</button><button data-view="sur">Curva sur</button><button data-view="estadio">Estadio</button><button data-view="foh">FOH</button>
+    <button id="show">Show: Al público</button><button id="screens">Visual: Conferencias</button><button id="lights">Iluminación: ON</button><button id="fabric">Tela negra: ON</button><button id="structure">Estructura: ON</button><button id="tour">Recorrido: OFF</button><button id="png">Guardar PNG</button><button id="glb">Descargar GLB</button>
+  </nav>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

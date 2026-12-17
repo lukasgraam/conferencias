@@ -1,0 +1,5 @@
+*.tar.gz
+*-3D.html
+_tmp-*
+scene.teno-original.js
+_teno/
