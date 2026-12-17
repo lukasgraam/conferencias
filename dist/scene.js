@@ -585,18 +585,18 @@ for (const s of [-1, 1]) {
 }
 // Torres de delay: Layher 1 × 1 módulo de 9 m sobre la cancha, a ≈ 88 m del escenario y x ±20 m (fuera de la línea de los postes del arco sur)
 // 5 dB Technologies T8 por torre, abiertas ≈ 30° hacia su córner sur y la curva sur
-const DLY_Z = ZF + 70, DLY_X = 26, DLY_H = 7, T8S = [.53 / EVO.W, .245 / EVO.H, .41 / EVO.D];
+const DLY_Z = ZF + 58, DLY_X = 26, DLY_H = 7, T8S = [.53 / EVO.W, .245 / EVO.H, .41 / EVO.D];
 for (const s of [-1, 1]) {
   const sd = s < 0 ? 'izquierda' : 'derecha';
   layher(s * DLY_X, DLY_Z, 1, 1, DLY_H, `Torre de delay ${sd}`, `Layher 2,57 × 2,57 m · ${DLY_H} m · sobre la cancha a ${fmt(DLY_Z - ZF)} m del frente del escenario · x ${s < 0 ? '−' : '+'}${DLY_X} m`);
   const ax = s * DLY_X + s * .6, az = DLY_Z + LAYHER / 2 + .55, ay = DLY_H - .35;
   rod(groups.structure, [s * DLY_X, DLY_H, DLY_Z + LAYHER / 2], [ax, DLY_H, az], .045); rod(groups.structure, [s * DLY_X, DLY_H - 1.6, DLY_Z + LAYHER / 2], [ax, DLY_H - .02, az], .03);
-  const g = new THREE.Group(); g.name = `Delay ${sd}`; g.position.set(ax, ay, az); g.rotation.y = s * .44; groups.audio.add(g);
+  const g = new THREE.Group(); g.name = `Delay ${sd}`; g.position.set(ax, ay, az); g.rotation.y = s * .72; groups.audio.add(g);
   box(g, 'Bumper T8', [0, .08, -.15], [.6, .06, .35], M.steel);
   let ang = 0; const piv = new THREE.Vector3(), axv = new THREE.Vector3(1, 0, 0);
   for (let i = 0; i < 5; i++) { if (i > 1) ang += THREE.MathUtils.degToRad(3); const b = new THREE.Group(); b.position.copy(piv); b.rotation.x = ang; g.add(b); const sc = new THREE.Group(); sc.scale.set(...T8S); b.add(sc); evoBox(sc); piv.add(new THREE.Vector3(0, -.245, 0).applyAxisAngle(axv, ang)); }
   const mainX = s * (XS + PA_DX), dist = Math.hypot(ax - mainX, az - (T_FRONT + .3)), ms = Math.round(dist / 343 * 1000 + 10);
-  info(g, `Torre de delay ${sd} · 5 × dB Technologies T8`, `Line array de 5 T8 · a ${fmt(dist)} m del PA principal · abierta ≈ 25° · cubre el sector sur de la tribuna ${s < 0 ? 'Marquesina' : 'Andes'} y su mitad de la curva sur (las dos torres se cruzan al centro de la curva) · delay de partida ≈ ${ms} ms (distancia / 343 + 10 ms) · ajustar con Smaart`);
+  info(g, `Torre de delay ${sd} · 5 × dB Technologies T8`, `Line array de 5 T8 · a ${fmt(dist)} m del PA principal · abierta ≈ 40° hacia la mitad sur de la tribuna ${s < 0 ? 'Marquesina' : 'Andes'} (el grueso del público) · la curva sur queda con el PA principal · delay de partida ≈ ${ms} ms (distancia / 343 + 10 ms) · ajustar con Smaart`);
 }
 // 14 subs dobles en LÍNEA RECTA con ARCO VIRTUAL de 8° (delays en el procesador de subs), todos mirando al frente
 // 1,50 m de cono a cono (centro a centro) · traseras a 5 cm del borde del escenario · orden desde el centro:

@@ -12,7 +12,7 @@ Modelo 3D conceptual (three.js), en `dist/index.html`. Para la versión offline:
 - Sistema de PA:
   - Principal: 8 + 8 IDEA EVO20-M.
   - Outfill: 5 + 5 EVO20-M hacia Andes y Marquesina.
-  - Delay: 2 torres con 5 dB Technologies T8 cada una, a unos 70 m, torre de 7 m (x ±26 m, abiertas 25° hacia el sur de las laterales y la curva sur, delay ≈ 215 ms).
+  - Delay: 2 torres con 5 dB Technologies T8 cada una, a unos 58 m, torre de 7 m (x ±26 m, abiertas 40° hacia la mitad sur de Andes y Marquesina, delay ≈ 180 ms).
   - Subs: 14.
 - Iluminación:
   - 8 barras LED en el truss de contra.
