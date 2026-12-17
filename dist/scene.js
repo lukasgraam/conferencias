@@ -208,7 +208,7 @@ function layher(cx, cz, nx, nz, h, label, detail, bx = LAYHER, bz = LAYHER) {
     for (let j = 0; j < nz; j++) for (const x of [-W / 2, W / 2]) rod(g, [x, y, f ? zs[j] : zs[j + 1]], [x, y2, f ? zs[j + 1] : zs[j]], .026);
   });
   box(g, 'Plataforma', [0, h + .03, 0], [W, .06, D], M.plat);
-  bake(g); fabric(label, [cx, (h + .1) / 2, cz], [W + .16, h + .1, D + .16], Math.max(2, Math.round(W * 1.2)));
+  bake(g); if (!layher.noFab) fabric(label, [cx, (h + .1) / 2, cz], [W + .16, h + .1, D + .16], Math.max(2, Math.round(W * 1.2)));
   return info(g, label, detail);
 }
 for (const s of [-1, 1]) {
@@ -588,7 +588,9 @@ for (const s of [-1, 1]) {
 const DLY_Z = ZF + 58, DLY_X = 26, DLY_H = 7, T8S = [.53 / EVO.W, .245 / EVO.H, .41 / EVO.D];
 for (const s of [-1, 1]) {
   const sd = s < 0 ? 'izquierda' : 'derecha';
-  layher(s * DLY_X, DLY_Z, 1, 1, DLY_H, `Torre de delay ${sd}`, `Layher 2,57 × 2,57 m · ${DLY_H} m · sobre la cancha a ${fmt(DLY_Z - ZF)} m del frente del escenario · x ${s < 0 ? '−' : '+'}${DLY_X} m`);
+  layher.noFab = true; // torres de delay sin aforo
+  layher(s * DLY_X, DLY_Z, 1, 1, DLY_H, `Torre de delay ${sd}`, `Layher 2,57 × 2,57 m · ${DLY_H} m · sin aforo · sobre la cancha a ${fmt(DLY_Z - ZF)} m del frente del escenario · x ${s < 0 ? '−' : '+'}${DLY_X} m`);
+  layher.noFab = false;
   const ax = s * DLY_X + s * .6, az = DLY_Z + LAYHER / 2 + .55, ay = DLY_H - .35;
   rod(groups.structure, [s * DLY_X, DLY_H, DLY_Z + LAYHER / 2], [ax, DLY_H, az], .045); rod(groups.structure, [s * DLY_X, DLY_H - 1.6, DLY_Z + LAYHER / 2], [ax, DLY_H - .02, az], .03);
   const g = new THREE.Group(); g.name = `Delay ${sd}`; g.position.set(ax, ay, az); g.rotation.y = s * .57; groups.audio.add(g);
