@@ -77,10 +77,10 @@ const TY = TRY.frontal;
 const PA_DX = .4;                                    // line array ~0,4 m por fuera del pilar interior de la Torre 1
 const LAT_B0 = true;
 const SIDE_W0 = 5, SIDE_H0 = 3;                      // pantallas laterales 5 × 3 m
-const SIDE_X0 = XS + PA_DX + .31 + .5 + SIDE_W0 / 2; // lateral a 50 cm del line array
-const OUT_DX = .4, OUT_X0 = SIDE_X0 + SIDE_W0 / 2 + OUT_DX + .31; // outfill por fuera de la pantalla lateral
+const SIDE_X0 = X2;                                  // lateral centrada en la cara de las Torres 2 y 3 (5,14 m)
+const OUT_DX = .4, OUT_X0 = X3 + OUT_DX + .31;     // outfill por fuera de la Torre 3
 const FRONT_HALF = Math.ceil((OUT_X0 + .6) * 2) / 2; // truss frontal continuo de punta a punta
-const T_OUT_X = X2;                                  // tecle exterior: pilar exterior de la Torre 2
+const T_OUT_X = X3;                                  // tecle exterior: pilar exterior de la Torre 3
 const T_FRONT = ZF + .75, T_TOP = ZF - LAYHER - 1.3, T_BACK = ZB + .5;
 const SCR_W = 12, SCR_H = 5;                         // pantalla central 12 × 5 m
 const ST_Z = T_BACK;                                 // pantalla central colgada del truss de contra
@@ -643,7 +643,7 @@ function laser(x, y, z, n, side, len = 6.4) {
 }
 if (0) mirror([2.95, 5.0]).forEach((x, j) => laser(x, DECK + SN_H, SN_Z - .3, j + 1, Math.sign(x), H + .15 - (DECK + SN_H + .24)));
 // FX delante de los monitores, en el borde del escenario: S C S | S C S (6 chispas frías + 4 jet CO₂ LED, en espejo)
-const LIP_Z = ZF - .25, SPARK_X = mirror([.9, 3.9, 6.9]), CO2_X = mirror([2.4, 5.4]);
+const LIP_Z = ZF - .25, SPARK_X = [], CO2_X = []; // sin máquinas de efectos (evento evangélico)
 SPARK_X.forEach((x, j) => coldSpark(x, DECK, LIP_Z, j + 1));
 const smokeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const q = c.getContext('2d'), g = q.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.5, 'rgba(235,240,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = g; q.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const co2Mat = new THREE.PointsMaterial({ map: smokeTex, color: new THREE.Color('#eef3ff'), size: .9, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });

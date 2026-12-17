@@ -8,7 +8,7 @@ Modelo 3D conceptual (three.js), en `dist/index.html`. Para la versión offline:
   - Cuerpos 2 y 3 a 2,0 m: director, orquesta de cuerdas, vientos y solistas.
   - Cuerpos 4 y 5 a 2,5 m: coro en gradas, batería, congas, teclados, guitarra y bajo.
 - El Layher va en corchete completo, con estructura de 10 m: 3 torres frontales por lado (la Torre 1 es la esquina), 5 torres laterales por lado hacia atrás y 6 torres traseras de contra.
-- Pantallas: una central de 12 × 5 m y dos laterales de 5 × 3 m. Sin banner.
+- Pantallas: una central de 12 × 5 m y dos laterales de 5 × 3 m (centradas en la cara de las Torres 2 y 3). Sin banner. Sin máquinas de efectos.
 - Sistema de PA:
   - Principal: 7 + 7 IDEA EVO20-M.
   - Outfill: 6 + 6 EVO20-M hacia Andes y Marquesina.
