@@ -585,7 +585,7 @@ for (const s of [-1, 1]) {
 }
 // Torres de delay: Layher 1 × 1 módulo de 9 m sobre la cancha, a ≈ 88 m del escenario y x ±20 m (fuera de la línea de los postes del arco sur)
 // 5 dB Technologies T8 por torre, abiertas ≈ 30° hacia su córner sur y la curva sur
-const DLY_Z = ZF + 50, DLY_X = 26, DLY_H = 9, T8S = [.53 / EVO.W, .245 / EVO.H, .41 / EVO.D];
+const DLY_Z = ZF + 60, DLY_X = 26, DLY_H = 7, T8S = [.53 / EVO.W, .245 / EVO.H, .41 / EVO.D];
 for (const s of [-1, 1]) {
   const sd = s < 0 ? 'izquierda' : 'derecha';
   layher(s * DLY_X, DLY_Z, 1, 1, DLY_H, `Torre de delay ${sd}`, `Layher 2,57 × 2,57 m · ${DLY_H} m · sobre la cancha a ${fmt(DLY_Z - ZF)} m del frente del escenario · x ${s < 0 ? '−' : '+'}${DLY_X} m`);
